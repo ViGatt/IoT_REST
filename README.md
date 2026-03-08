@@ -116,3 +116,37 @@ IoT_REST/
 ├── requirements.txt        # Dependências do projeto
 └── README.md
 ```
+
+---
+
+## Integração TagoIO
+
+- **Token do Device:** Defina a variável de ambiente `TAGO_DEVICE_TOKEN` com o token do Device criado no TagoIO.
+
+Exemplo (PowerShell):
+
+```powershell
+$env:TAGO_DEVICE_TOKEN = "seu_device_token_aqui"
+```
+
+Após isso, ao enviar um `POST /dados`, a API irá também encaminhar os dados ao TagoIO em background.
+
+## Configurar credenciais do Firebase (opcional: sem arquivo)
+
+Se preferir não deixar o arquivo `serviceAccountKey.json` na raiz do projeto, você pode exportar o conteúdo JSON da chave como variável de ambiente `SERVICE_ACCOUNT_JSON` e a aplicação usará essa variável automaticamente.
+
+Exemplo (PowerShell) — carregando a chave a partir de um arquivo local e iniciando o servidor:
+
+```powershell
+$env:SERVICE_ACCOUNT_JSON = Get-Content -Raw C:\caminho\para\serviceAccountKey.json
+uvicorn api:app --reload
+```
+
+Ou se já tiver o JSON (por exemplo em CI), setar direto:
+
+```powershell
+$env:SERVICE_ACCOUNT_JSON = '{"type": "service_account", ... }'
+```
+
+Se nenhuma das duas opções (arquivo ou variável) for fornecida, a aplicação lançará erro na inicialização do Firebase.
+
